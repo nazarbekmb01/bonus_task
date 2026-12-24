@@ -1,0 +1,617 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Tech Fact Hunt</title>
+    <meta
+      name="claude:search"
+      content="A Grade 8 IT bonus task page with a live countdown to the deadline. Students read the five steps, points, rules and a worked example about torn QR codes, then fill in a form on the page to submit. Large white pixel digits on a red field. Also: homework countdown, assignment deadline timer."
+    />
+    <meta name="robots" content="noindex" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Onest:wght@400;600;800&display=swap"
+    />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: light-dark(#fff, #1d1010);
+        --ink: light-dark(#1c1010, #fbeeee);
+        --red: light-dark(#d42a20, #8f1b16);
+        --soft: light-dark(#ffe4df, #371a18);
+        --mark: light-dark(#c2221a, #ff9a8f);
+      }
+      :root[data-theme="light"] {
+        color-scheme: light;
+      }
+      :root[data-theme="dark"] {
+        color-scheme: dark;
+      }
+      * {
+        box-sizing: border-box;
+        min-width: 0;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          17px/1.55 Onest,
+          system-ui,
+          sans-serif;
+        overflow-x: clip;
+      }
+      .band {
+        padding: clamp(32px, 5vw, 64px) max(5vw, 16px);
+      }
+      .in {
+        max-width: 1080px;
+        margin: auto;
+      }
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+      }
+      h1 {
+        font-size: clamp(34px, 6vw, 52px);
+        line-height: 1.05;
+        font-weight: 800;
+      }
+      h2 {
+        font-size: clamp(26px, 4vw, 36px);
+        line-height: 1.1;
+        font-weight: 800;
+        margin-bottom: 24px;
+      }
+      a {
+        color: var(--mark);
+        overflow-wrap: anywhere;
+      }
+      :focus-visible {
+        outline: 3px solid currentColor;
+        outline-offset: 3px;
+      }
+    </style>
+  </head>
+  <body>
+    <style>
+      .hero {
+        background: var(--red);
+        color: #fff;
+      }
+      .hero p {
+        max-width: 60ch;
+        margin-top: 12px;
+      }
+      #clock {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: clamp(18px, 4vw, 48px);
+        margin: clamp(28px, 5vw, 52px) 0 32px;
+      }
+      #clock div {
+        font-weight: 600;
+      }
+      #clock svg {
+        display: block;
+        width: 100%;
+        margin-bottom: 10px;
+        fill: #fff;
+      }
+      @media (max-width: 560px) {
+        #clock {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 24px 32px;
+        }
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        min-height: 52px;
+        padding: 10px 26px;
+        background: #fff;
+        color: #b01c14;
+        font-weight: 800;
+        font-size: 18px;
+        text-decoration: none;
+        border-radius: 6px;
+      }
+      .wait {
+        background: none;
+        color: #fff;
+        border: 2px solid #fff;
+      }
+    </style>
+    <header class="hero band">
+      <div class="in">
+        <h1 id="title">Tech Fact Hunt</h1>
+        <p id="lead">
+          Find one surprising fact about IT and explain it in a poster or a
+          short presentation. Submit it before
+          <b>Monday, 28 December, 9:00 in the morning</b>.
+        </p>
+        <div id="clock" role="timer" aria-label="Time left"></div>
+        <div id="action"></div>
+        <p id="note">Late work will not be accepted.</p>
+      </div>
+    </header>
+    <style>
+      ol {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+      ol li {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 4px 24px;
+        padding: 16px 0;
+        border-top: 1px solid color-mix(in srgb, var(--ink) 25%, transparent);
+      }
+      ol h3 {
+        font-size: 20px;
+      }
+      ol p {
+        grid-column: 1;
+        max-width: 62ch;
+      }
+      ol b {
+        grid-column: 2;
+        grid-row: 1/3;
+        font-size: 24px;
+        color: var(--mark);
+        align-self: center;
+      }
+    </style>
+    <main>
+      <section class="band">
+        <div class="in">
+          <h2>Five steps, five points</h2>
+          <ol>
+            <li>
+              <h3>Write your fact</h3>
+              <p>One sentence. It must be true.</p>
+              <b>+1</b>
+            </li>
+            <li>
+              <h3>Explain it</h3>
+              <p>
+                Write 4–5 sentences in your own words. How or why does it work?
+              </p>
+              <b>+1</b>
+            </li>
+            <li>
+              <h3>Show it</h3>
+              <p>
+                Add a real-life example, a picture with labels or a calculation.
+              </p>
+              <b>+1</b>
+            </li>
+            <li>
+              <h3>Add 2 links</h3>
+              <p>Show where you found the information.</p>
+              <b>+1</b>
+            </li>
+            <li>
+              <h3>Design it</h3>
+              <p>
+                Make a clear, neat poster or a presentation with 3–5 slides.
+              </p>
+              <b>+1</b>
+            </li>
+          </ol>
+        </div>
+      </section>
+      <style>
+        .two {
+          display: grid;
+          grid-template-columns: repeat(
+            auto-fit,
+            minmax(min(100%, 300px), 1fr)
+          );
+          gap: 32px 56px;
+        }
+        .soft {
+          background: var(--soft);
+        }
+        .soft h2 {
+          margin-bottom: 12px;
+        }
+        ul {
+          margin: 0;
+          padding-left: 20px;
+        }
+        li + li {
+          margin-top: 6px;
+        }
+        ol li + li {
+          margin-top: 0;
+        }
+      </style>
+      <section class="band soft">
+        <div class="in two">
+          <div>
+            <h2>Make a video for 2 extra points</h2>
+            <p>Record a 1–2 minute video about your fact.</p>
+            <ul style="margin-top: 10px">
+              <li><b>+1</b> You explain your fact.</li>
+              <li>
+                <b>+1</b> You speak clearly and do not read from the screen.
+              </li>
+            </ul>
+            <p style="margin-top: 14px"><b>The maximum is 7 points.</b></p>
+            <p style="margin-top: 14px">
+              If you want, you can also post your video on Instagram and tag
+              <span id="ig">your teacher</span>. This is your choice: it does
+              not change your points. Ask your parents first.
+            </p>
+          </div>
+          <div>
+            <h2>Rules</h2>
+            <ul>
+              <li>
+                Choose any IT topic: phones, games, the internet, AI, apps,
+                robots, cybersecurity, computer history and more.
+              </li>
+              <li>
+                Each fact counts once in your class. If two students send the
+                same fact, the first one gets the point.
+              </li>
+              <li>Do not use the QR code example below.</li>
+              <li>
+                Open access to your files: “Anyone with the link can view”.
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+      <style>
+        .ex {
+          align-items: center;
+        }
+        .ex svg {
+          width: 100%;
+          max-width: 400px;
+          display: block;
+          margin: auto;
+        }
+        .ex h3 {
+          margin-top: 18px;
+          font-size: 18px;
+        }
+        .ex h2 {
+          margin-bottom: 0;
+        }
+      </style>
+      <section class="band">
+        <div class="in two ex">
+          <svg
+            id="qr"
+            viewBox="0 0 25 29"
+            role="img"
+            aria-label="Drawing of a QR code with a torn bottom right corner"
+          ></svg>
+          <div>
+            <h2>Example: why does a torn Kaspi QR still work?</h2>
+            <h3>Fact</h3>
+            <p>A QR code can still work when a small part of it is damaged.</p>
+            <h3>Explanation</h3>
+            <p>
+              A QR code stores your information and some extra data. If a small
+              part is torn or scratched, the phone uses the extra data to work
+              out what is missing. This is called error correction. If too much
+              is damaged, the code will not work.
+            </p>
+            <h3>Real-life example</h3>
+            <p>
+              Kaspi QR codes in shops and on buses are often scratched or a
+              little torn, but phones can still scan them.
+            </p>
+            <h3>Links</h3>
+            <p>
+              <a
+                href="https://help.seagullscientific.com/2016/en/Content/ErrorCorrection_QRCode.html"
+                >Seagull Scientific: Error correction</a
+              ><br /><a
+                href="https://qr.deloitte.com/help/en/article/qr-code-error-correction"
+                >Deloitte: QR code error correction</a
+              >
+            </p>
+          </div>
+        </div>
+      </section>
+      <style>
+        #send {
+          background: var(--red);
+          color: #fff;
+        }
+        form {
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 20px 24px;
+          max-width: 760px;
+        }
+        label {
+          display: block;
+          font-weight: 600;
+        }
+        .w {
+          grid-column: 1/-1;
+        }
+        small {
+          display: block;
+          font-size: 14px;
+          font-weight: 400;
+          margin-top: 4px;
+        }
+        input,
+        select,
+        textarea {
+          display: block;
+          width: 100%;
+          min-height: 48px;
+          margin-top: 6px;
+          padding: 11px 12px;
+          font:
+            16px/1.4 Onest,
+            system-ui,
+            sans-serif;
+          border: 0;
+          border-radius: 6px;
+          background: #fff;
+          color: #1c1010;
+          color-scheme: light;
+        }
+        button.btn {
+          border: 0;
+          font-family: inherit;
+          cursor: pointer;
+        }
+        button:disabled {
+          opacity: 0.7;
+          cursor: default;
+        }
+        #msg {
+          font-weight: 600;
+          max-width: 60ch;
+        }
+        #send a {
+          color: #fff;
+        }
+        .hp {
+          position: absolute;
+          left: -9999px;
+        }
+        @media (max-width: 560px) {
+          form {
+            grid-template-columns: minmax(0, 1fr);
+          }
+        }
+      </style>
+      <section class="band" id="send">
+        <div class="in">
+          <h2>Send your work</h2>
+          <form id="form">
+            <label
+              >Class<select id="cls" required>
+                <option value="">Choose your class</option>
+                <option>8A</option>
+                <option>8D</option>
+                <option>8E</option>
+                <option>8F</option>
+                <option>8G</option>
+              </select></label
+            >
+            <label
+              >Surname and name<input
+                id="name"
+                required
+                minlength="4"
+                maxlength="80"
+                autocomplete="name"
+            /></label>
+            <label class="w"
+              >My fact<textarea
+                id="fact"
+                required
+                minlength="10"
+                maxlength="400"
+                rows="2"
+              ></textarea
+              ><small>One sentence.</small></label
+            >
+            <label class="w"
+              >Link to my poster or presentation<input
+                id="work"
+                type="url"
+                required
+                maxlength="1000"
+                pattern="https?://.+"
+                placeholder="https://"
+              /><small
+                >Check that “Anyone with the link can view” is on.</small
+              ></label
+            >
+            <label class="w"
+              >Link to my video (optional, 2 extra points)<input
+                id="video"
+                type="url"
+                maxlength="1000"
+                pattern="https?://.+"
+                placeholder="https://"
+            /></label>
+            <div class="hp" aria-hidden="true">
+              <input id="website" tabindex="-1" autocomplete="off" />
+            </div>
+            <div class="w">
+              <button class="btn" id="go">Send my work</button>
+            </div>
+          </form>
+          <p id="msg" role="status" style="margin-top: 18px"></p>
+          <p id="backup" style="margin-top: 14px">
+            If this form does not work, use the
+            <a id="gf" target="_blank" rel="noopener">Google Form</a>.
+          </p>
+        </div>
+      </section>
+    </main>
+    <script>
+      {
+        // 1. Paste your Apps Script web app link here (it ends with /exec)
+        const API_URL = "https://script.google.com/macros/s/AKfycbxOdJM2rSI9IzB3qxP4v1CYwwMzkNSOJVu1xhWA7euOWseMEPwbOLAAe_kZelvNHcIK/exec";
+        // 2. Your Instagram name, for example "@my_name" (or leave it empty)
+        const INSTAGRAM = "@nazarbekmb";
+        const FORM_URL =
+          "https://docs.google.com/forms/d/e/1FAIpQLScdaEHT-RmbvAw6kyaoKLHTurTromHEX7rEGF5DPCjExRWotg/viewform";
+        const END = Date.parse("2026-12-28T09:00:00+05:00"),
+          $ = (i) => document.getElementById(i);
+        const F = [];
+        F[0] = "01110100011001110101110011000101110";
+        F[1] = "00100011000010000100001000010001110";
+        F[2] = "01110100010000100010001000100011111";
+        F[3] = "11111000100010000010000011000101110";
+        F[4] = "00010001100101010010111110001000010";
+        F[5] = "11111100001111000001000011000101110";
+        F[6] = "00110010001000011110100011000101110";
+        F[7] = "11111000010001000100010000100001000";
+        F[8] = "01110100011000101110100011000101110";
+        F[9] = "01110100011000101111000010001001100";
+        const px = (x, y, w = 0.94, h = w) =>
+          `<rect x="${x}" y="${y}" width="${w}" height="${h}"/>`;
+        const draw = (n) =>
+          `<svg viewBox="0 0 11 7" aria-hidden="true">${String(n)
+            .padStart(2, "0")
+            .split("")
+            .map((d, k) =>
+              [...F[d]]
+                .map((b, i) =>
+                  b == "1" ? px((i % 5) + k * 6, (i / 5) | 0) : "",
+                )
+                .join(""),
+            )
+            .join("")}</svg>`;
+        const names = ["days", "hours", "minutes", "seconds"],
+          old = [];
+        $("clock").innerHTML = names
+          .map((n) => `<div><span></span>${n}</div>`)
+          .join("");
+        const cells = $("clock").querySelectorAll("span");
+        let closed = null,
+          sent = false;
+        const say = (t) => ($("msg").textContent = t),
+          ids = ["cls", "name", "fact", "work", "video"];
+        $("gf").href = FORM_URL;
+        if (INSTAGRAM) $("ig").textContent = INSTAGRAM;
+        try {
+          const d = JSON.parse(sessionStorage.hunt || "{}");
+          ids.forEach((i) => {
+            if (d[i]) $(i).value = d[i];
+          });
+        } catch {}
+        const data = () =>
+          Object.fromEntries(ids.map((i) => [i, $(i).value.trim()]));
+        $("form").addEventListener("input", () => {
+          try {
+            sessionStorage.hunt = JSON.stringify(data());
+          } catch {}
+        });
+        $("form").addEventListener("submit", async (e) => {
+          e.preventDefault();
+          if (!API_URL)
+            return say(
+              "This form is not connected yet. Please use the Google Form below.",
+            );
+          $("go").disabled = true;
+          $("go").textContent = "Sending…";
+          say("");
+          try {
+            const a = await (
+              await fetch(API_URL, {
+                method: "POST",
+                body: JSON.stringify({
+                  ...data(),
+                  website: $("website").value,
+                }),
+              })
+            ).json();
+            if (a.ok) {
+              sent = true;
+              $("form").reset();
+              try {
+                sessionStorage.removeItem("hunt");
+              } catch {}
+              say("Your work has been sent. Thank you!");
+            } else
+              say(
+                a.error === "late"
+                  ? "Time is up. New work is not accepted."
+                  : "Your work was not sent. Check all the fields and try again.",
+              );
+          } catch {
+            say("Your work was not sent. Check your internet and try again.");
+          }
+          $("go").disabled = false;
+          $("go").textContent = "Send my work";
+        });
+        function tick() {
+          const s = Math.max(0, Math.ceil((END - Date.now()) / 1000)),
+            v = [
+              (s / 86400) | 0,
+              ((s % 86400) / 3600) | 0,
+              ((s % 3600) / 60) | 0,
+              s % 60,
+            ];
+          v.forEach((n, i) => {
+            if (old[i] !== n) {
+              cells[i].innerHTML = draw(n);
+              old[i] = n;
+            }
+          });
+          $("clock").setAttribute(
+            "aria-label",
+            `Time left: ${v[0]} days, ${v[1]} hours, ${v[2]} minutes`,
+          );
+          const c = s === 0;
+          if (c === closed) return;
+          closed = c;
+          $("action").innerHTML = c
+            ? '<span class="btn wait">Submissions are closed</span>'
+            : '<a class="btn" href="#send">Submit my work</a>';
+          $("form").hidden = $("backup").hidden = c;
+          $("form").style.display = c ? "none" : "";
+          $("backup").style.display = c ? "none" : "";
+          if (c && !sent) say("Submissions are closed.");
+          if (c) {
+            $("title").textContent = "Time is up";
+            $("lead").textContent =
+              "The deadline was Monday, 28 December, 9:00 in the morning.";
+            $("note").textContent = "New work is no longer accepted.";
+          }
+        }
+        tick();
+        setInterval(tick, 250);
+        let q = "",
+          r = 7;
+        const eye = (x, y) =>
+          `<path fill-rule="evenodd" d="M${x} ${y}h7v7h-7zM${x + 1} ${y + 1}v5h5v-5zM${x + 2} ${y + 2}h3v3h-3z"/>`;
+        for (let y = 0; y < 25; y++)
+          for (let x = 0; x < 25; x++) {
+            r = (r * 1103515245 + 12345) % 2147483648;
+            if (
+              (x < 8 && y < 8) ||
+              (x > 16 && y < 8) ||
+              (x < 8 && y > 16) ||
+              x + y + (y % 3) > 41
+            )
+              continue;
+            if (r / 2147483648 > 0.5) q += px(x, y, 1);
+          }
+        $("qr").innerHTML =
+          `<path fill="#fff" d="M-1-1H26V17L23 18 22 20 20 21 18 24 17 26H-1z"/><g fill="#1c1010">${eye(0, 0) + eye(18, 0) + eye(0, 18) + q}</g><text x="25" y="28.3" text-anchor="end" font-size="1.35" font-weight="600" fill="currentColor">torn corner: extra data fills the gap</text><path d="M22.5 26.7V22.5m-1 1.2 1-1.2 1 1.2" fill="none" stroke="var(--mark)" stroke-width=".35"/>`;
+      }
+    </script>
+  </body>
+</html>
